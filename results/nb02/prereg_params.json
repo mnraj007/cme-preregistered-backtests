@@ -1,0 +1,163 @@
+{
+ "hash": "80d64ac604d61b3d",
+ "registered_utc": "2026-11-30T15:43:48+00:00",
+ "prereg": {
+  "version": "nb02-v1",
+  "periods": {
+   "design": [
+    "2010-06-06",
+    "2018-12-31"
+   ],
+   "validation": [
+    "2019-01-01",
+    "2021-12-31"
+   ]
+  },
+  "holdout": [
+   "2022-09-01",
+   "2026-11-26"
+  ],
+  "lock_cutoff": "2022-01-01",
+  "R_USD": 300.0,
+  "commission_rt": 1.82,
+  "slip_ticks": 1,
+  "stress_slip_ticks": 2,
+  "max_micros": 40,
+  "limit_trade_through": true,
+  "max_exit_wait_min": 30,
+  "min_session_frac": 0.5,
+  "n_perm": 1000,
+  "seed": 20261130,
+  "specs": {
+   "MES": {
+    "src": "ES",
+    "mult": 5.0,
+    "tick": 0.25
+   },
+   "MCL": {
+    "src": "CL",
+    "mult": 100.0,
+    "tick": 0.01
+   },
+   "M6E": {
+    "src": "6E",
+    "mult": 12500.0,
+    "tick": 0.0001
+   }
+  },
+  "params": {
+   "S1": {
+    "instrument": "MES",
+    "tz": "ET",
+    "rth": [
+     "09:30",
+     "16:00"
+    ],
+    "or_start": "09:30",
+    "or_end": "09:45",
+    "entry_until": "11:00",
+    "exits": {
+     "A_1200": "12:00",
+     "B_1555": "15:55"
+    },
+    "or_atr_max": 0.35,
+    "atr_n": 14,
+    "med_n": 20,
+    "target_mult": 2.0,
+    "entry_offset_ticks": 1,
+    "min_or_bars": 10,
+    "skip_fomc": true,
+    "skip_halfdays": true,
+    "skip_weekdays": [],
+    "skip_eia_delayed_thu": false
+   },
+   "S4": {
+    "instrument": "MCL",
+    "tz": "ET",
+    "rth": [
+     "09:00",
+     "14:30"
+    ],
+    "or_start": "09:00",
+    "or_end": "09:15",
+    "entry_until": "10:15",
+    "exits": {
+     "A_1130": "11:30",
+     "B_1425": "14:25"
+    },
+    "or_atr_max": 0.35,
+    "atr_n": 14,
+    "med_n": 20,
+    "target_mult": 2.0,
+    "entry_offset_ticks": 1,
+    "min_or_bars": 10,
+    "skip_fomc": true,
+    "skip_halfdays": true,
+    "skip_weekdays": [
+     2
+    ],
+    "skip_eia_delayed_thu": true
+   },
+   "S5": {
+    "instrument": "M6E",
+    "tz": "LON",
+    "entry": "15:00",
+    "entry_wait_min": 5,
+    "move_end": "16:00",
+    "exit": "16:01",
+    "diff_threshold": 0.02,
+    "stop_mult": 1.5,
+    "stop_lookback": 20,
+    "stop_min_valid": 15
+   }
+  },
+  "tradeify": {
+   "price": 174.0,
+   "reset": 119.0,
+   "target": 3000.0,
+   "dd": 2000.0,
+   "lock": 100.0,
+   "cons": 0.4,
+   "min_days": 3,
+   "f_dd": 2000.0,
+   "f_lock": 100.0,
+   "after_payout_floor": 100.0,
+   "n_win": 5,
+   "win_thr": 150.0,
+   "pct": 0.5,
+   "cap": 2500.0,
+   "min_payout": 250.0,
+   "split": 0.9
+  },
+  "mc": {
+   "N_single": 20000,
+   "T_single": 400,
+   "N_year": 10000,
+   "T_year": 252,
+   "block": 5
+  },
+  "kill": {
+   "min_trades": {
+    "S1": 200,
+    "S4": 200,
+    "S5": 60
+   },
+   "min_design_mean_R": 0.05,
+   "valid_vs_design": 0.5,
+   "perm_p_max": 0.05,
+   "min_pass_prob": 0.3,
+   "min_12m_net": 0.0,
+   "max_trials": 20,
+   "prop_test": {
+    "S1": "standalone",
+    "S4": "standalone",
+    "S5": "marginal"
+   },
+   "prop_period": "validation",
+   "holdout_min_mean_R": 0.0,
+   "holdout_min_sharpe": 0.5
+  },
+  "selection_rule": "S1/S4: exit variant with the higher Design net mean R; ties -> earlier exit.",
+  "s5_strict": false
+ }
+}

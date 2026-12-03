@@ -1,0 +1,7 @@
+,design trades >= 200,trial budget <= 20,design mean >= +0.05R,validation mean >= 50% of design,design permutation p <= 0.05,prop test (validation),track,cost screen,design mean R,validation mean R,design frictionless R,design perm p,eligible_for_holdout
+S3_MES,PASS,PASS,FAIL,FAIL,FAIL,FAIL,standard,FAIL (advisory),-0.266,-0.128,0.006,0.411,False
+S3_ZN,PASS,PASS,FAIL,FAIL,FAIL,FAIL,standard,FAIL (advisory),-0.483,-0.553,-0.023,0.544,False
+S3_MCL,PASS,PASS,FAIL,FAIL,FAIL,FAIL,standard,FAIL (advisory),-0.1,-0.197,0.009,0.056,False
+S3_M6E,PASS,PASS,FAIL,FAIL,FAIL,FAIL,standard,FAIL (advisory),-0.698,-0.581,-0.285,1.0,False
+H2,PASS,PASS,n/a (0DTE track),n/a (0DTE track),n/a (0DTE track),n/a (0DTE track),0DTE (holdout-only test),PASS,-0.059,-0.062,-0.022,0.982,True
+H3,FAIL,PASS,FAIL,FAIL,FAIL,FAIL,standard,PASS,-0.105,-0.008,-0.066,0.734,False

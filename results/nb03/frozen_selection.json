@@ -1,0 +1,14 @@
+{
+ "prereg_hash": "c4b4b15860a9079a",
+ "active": [
+  "S3_MES",
+  "S3_ZN",
+  "S3_MCL",
+  "S3_M6E",
+  "H2",
+  "H3"
+ ],
+ "skipped_by_cost_screen": [],
+ "enforce_cost_screen": false,
+ "frozen_utc": "2026-11-30T18:02:18+00:00"
+}

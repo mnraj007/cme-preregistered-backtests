@@ -1,0 +1,4 @@
+,design trades >= minimum,design mean >= +0.05R,validation mean >= 50% of design,design permutation p <= 0.05,prop test (Tradeify Select 50K),trial budget <= 20,minimum trades,design trades,design mean R,validation mean R,validation perm p,prop detail,eligible_for_holdout
+S1,PASS,FAIL,FAIL,FAIL,FAIL,PASS,200,862,-0.302,-0.088,0.943,"pass 9%, 12m net $-507",False
+S4,PASS,FAIL,FAIL,FAIL,FAIL,PASS,200,703,-0.121,-0.161,0.759,"pass 7%, 12m net $-566",False
+S5,FAIL,FAIL,FAIL,FAIL,FAIL,PASS,60,58,-0.366,-0.053,0.166,"with S5: pass 7% vs 6%, net $-931 vs $-916",False

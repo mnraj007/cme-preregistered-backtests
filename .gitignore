@@ -1,0 +1,29 @@
+# Market data: licensed and large; every reader pulls their own copy
+*.dbn
+*.dbn.zst
+*.parquet
+data/
+
+# Trade-level outputs hold prices derived from licensed data
+results/**/trades_*.csv
+
+# Secrets and credentials
+.env
+.env.*
+*.env
+*credentials*
+*.key
+*.pem
+secrets.*
+client_secret*.json
+service_account*.json
+
+# Personal documents (portfolio PDFs with contact details)
+*.pdf
+
+# Notebook and OS clutter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

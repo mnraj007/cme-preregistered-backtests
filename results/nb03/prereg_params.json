@@ -1,0 +1,164 @@
+{
+ "hash": "c4b4b15860a9079a",
+ "registered_utc": "2026-11-30T18:00:06+00:00",
+ "prereg": {
+  "version": "nb03-v1",
+  "periods": {
+   "design": [
+    "2010-06-06",
+    "2018-12-31"
+   ],
+   "validation": [
+    "2019-01-01",
+    "2021-12-31"
+   ]
+  },
+  "holdout": [
+   "2022-09-01",
+   "2026-11-26"
+  ],
+  "lock_cutoff": "2022-01-01",
+  "slip_ticks": 1,
+  "stress_slip_ticks": 2,
+  "max_micros": 40,
+  "limit_trade_through": true,
+  "max_exit_wait_min": 30,
+  "min_session_frac": 0.5,
+  "n_perm": 1000,
+  "seed": 20261201,
+  "specs": {
+   "MES": {
+    "src": "ES",
+    "mult": 5.0,
+    "tick": 0.25,
+    "comm": 1.82
+   },
+   "MCL": {
+    "src": "CL",
+    "mult": 100.0,
+    "tick": 0.01,
+    "comm": 1.82
+   },
+   "M6E": {
+    "src": "6E",
+    "mult": 12500.0,
+    "tick": 0.0001,
+    "comm": 1.82
+   },
+   "ZN": {
+    "src": "ZN",
+    "mult": 1000.0,
+    "tick": 0.015625,
+    "comm": 4.0
+   }
+  },
+  "params": {
+   "S3": {
+    "legs": {
+     "MES": "16:00",
+     "ZN": "15:00",
+     "MCL": "14:30",
+     "M6E": "15:00"
+    },
+    "lookback": 20,
+    "min_valid": 15,
+    "thresh_sd": 0.5,
+    "stop_mult": 1.5,
+    "r_usd": 120.0,
+    "entry_wait_min": 3,
+    "skip_halfdays": true,
+    "skip_fomc": false
+   },
+   "H2": {
+    "instrument": "MES",
+    "rth": [
+     "09:30",
+     "16:00"
+    ],
+    "checks": [
+     "10:00",
+     "10:30",
+     "11:00",
+     "11:30"
+    ],
+    "sigma_lookback": 14,
+    "exit": "12:30",
+    "stop_atr": 0.75,
+    "min_stop_ticks": 70,
+    "atr_n": 14,
+    "r_usd": 300.0,
+    "entry_wait_min": 3,
+    "skip_fomc": true,
+    "skip_halfdays": true,
+    "track_threshold_R": 0.05
+   },
+   "H3": {
+    "instrument": "MES",
+    "rth": [
+     "09:30",
+     "16:00"
+    ],
+    "signal_time": "10:30",
+    "min_move_atr": 0.25,
+    "stop_atr": 0.5,
+    "min_stop_ticks": 70,
+    "exit": "15:55",
+    "atr_n": 14,
+    "vix_q": 0.8,
+    "vix_window": 252,
+    "vix_min_obs": 200,
+    "r_usd": 300.0,
+    "entry_wait_min": 3,
+    "skip_fomc": true,
+    "skip_halfdays": true
+   }
+  },
+  "candidates": [
+   "S3_MES",
+   "S3_ZN",
+   "S3_MCL",
+   "S3_M6E",
+   "H2",
+   "H3"
+  ],
+  "tradeify": {
+   "price": 174.0,
+   "reset": 119.0,
+   "target": 3000.0,
+   "dd": 2000.0,
+   "lock": 100.0,
+   "cons": 0.4,
+   "min_days": 3,
+   "f_dd": 2000.0,
+   "f_lock": 100.0,
+   "after_payout_floor": 100.0,
+   "n_win": 5,
+   "win_thr": 150.0,
+   "pct": 0.5,
+   "cap": 2500.0,
+   "min_payout": 250.0,
+   "split": 0.9
+  },
+  "mc": {
+   "N_single": 20000,
+   "T_single": 400,
+   "N_year": 10000,
+   "T_year": 252,
+   "block": 5
+  },
+  "kill": {
+   "min_trades": 200,
+   "min_design_mean_R": 0.05,
+   "valid_vs_design": 0.5,
+   "perm_p_max": 0.05,
+   "min_pass_prob": 0.3,
+   "min_12m_net": 0.0,
+   "max_trials": 20,
+   "prop_period": "validation",
+   "holdout_min_mean_R": 0.0,
+   "holdout_min_sharpe": 0.5,
+   "h2_holdout_perm_p_max": 0.05
+  },
+  "cost_screen_max_R": 0.05
+ }
+}
